@@ -1,0 +1,2 @@
+WeaponSetFireMode("barret_m82","semi_automatic")
+WeaponSetRateOfFire("barret_m82",20)
