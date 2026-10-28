@@ -4,8 +4,10 @@ Static audit snapshot: 2026-10-06, re-audited 2026-10-28. No Windows runtime res
 
 ## Game Baseline
 
-- Last statically inspected build: `25269476` (installed 2026-10-06). Its documentation lists `semi_automatic` as a fire mode and documents both setters. Vanilla `barret_m82` is `bolt_action`, `rate_of_fire` 100, and `reload_type` `magazine`.
-- The 2026-10-16 and 2026-10-27 AI updates were released after this baseline. Their announcements describe NPC reload and fire-rate behavior. No vanilla NPC loadout in build `25269476` carries `barret_m82`, so NPCs should not be affected through this mod. The current build's weapon data has not been inspected.
+- Latest statically inspected baseline: Game 1.4.6, Mod API 3, Steam build `26249078` (`_game-baseline-2026-10-28/steamapps/appmanifest_1782120.acf`, installed 2026-10-28 01:48 UTC; `data.win` compiled 2026-10-27 16:46 UTC, matching the 2026-10-27 "Improved Enemy AI" update).
+- Previous baseline, kept unchanged: build `25269476` (`_game-baseline/`, installed 2026-10-06; `data.win` compiled 2026-09-12). It predates the 2026-10-16 AI rewrite.
+- In build `26249078`, `weapon.json` is byte-identical to the previous baseline. Vanilla `barret_m82` is still `bolt_action`, `rate_of_fire` 100, and `reload_type` `magazine`. Mod API 3 still lists `semi_automatic` and documents both setters with unchanged signatures, and adds `WeaponGetFireMode`/`WeaponGetRateOfFire` for runtime checks.
+- No NPC, NPC-preset, AI-profile, or roaming data in build `26249078` references `barret_m82`. Whether NPCs can pick up and use a dropped Barrett under the new looting AI is unknown.
 
 ## Verified Compatible (Static)
 
@@ -45,4 +47,4 @@ Direct mutation of a shared vanilla weapon is the sole collision surface. No run
 | SB-2 | P3 | official docs | The `WeaponSetFireMode` example has a typo (`WeaponSetFiringMode`); the mod uses the documented name. | Documented |
 | SB-3 | P2 | `mod/init.script` | The setters are applied once at mod load. Their effect on already-owned Barrett instances in existing saves, and on the current build, is unverified. | Open: issue #1 |
 
-`mod/` remains byte-identical to the Workshop payload. Release readiness: no code change is pending, so no release is needed unless issue #1 fails.
+`mod/` remains byte-identical to the Workshop payload. It is ready for Windows runtime testing on build `26249078` (issue #1). No release is needed unless that test fails.
