@@ -21,7 +21,7 @@ Acquire the vanilla Barrett M82, select it normally, and fire follow-up shots wi
 ## Core Features
 
 - Changes `barret_m82` to semi-automatic fire.
-- Applies a rate-of-fire interval that historically produced about 180 RPM according to the author's pinned discussion.
+- Applies a 20-step firing interval, the established design target of about 180 RPM at 60 steps per second (`3600 / 20`). Vanilla is `bolt_action` with interval `100` (about 36 RPM).
 
 ## Core Invariants
 
@@ -32,7 +32,7 @@ Acquire the vanilla Barrett M82, select it normally, and fire follow-up shots wi
 
 ## Balance and Progression
 
-The current design accepts higher ammunition expenditure as a natural cost of faster follow-up shots. Exact cadence is a balance choice and may change after testing without changing the core concept.
+The current design accepts higher ammunition expenditure as a natural cost of faster follow-up shots. About 180 RPM (interval `20`) is the established design target. Changing it is a deliberate Feature Evolution decision, not a compatibility fix.
 
 ## Current Implementation Summary
 

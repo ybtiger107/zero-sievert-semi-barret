@@ -1,6 +1,11 @@
 # Compatibility Audit
 
-Static audit snapshot: 2026-10-06. No Windows runtime result is claimed.
+Static audit snapshot: 2026-10-06, re-audited 2026-10-28. No Windows runtime result is claimed.
+
+## Game Baseline
+
+- Last statically inspected build: `25269476` (installed 2026-10-06). Its documentation lists `semi_automatic` as a fire mode and documents both setters. Vanilla `barret_m82` is `bolt_action`, `rate_of_fire` 100, and `reload_type` `magazine`.
+- The 2026-10-16 and 2026-10-27 AI updates were released after this baseline. Their announcements describe NPC reload and fire-rate behavior. No vanilla NPC loadout in build `25269476` carries `barret_m82`, so NPCs should not be affected through this mod. The current build's weapon data has not been inspected.
 
 ## Verified Compatible (Static)
 
@@ -30,5 +35,14 @@ Direct mutation of a shared vanilla weapon is the sole collision surface. No run
 
 ## Content / Update Debt
 
-- Reconfirm whether about 180 RPM remains the desired balance point.
 - Record the tested ZERO Sievert build after Windows validation.
+
+## 2026-10-28 Audit Findings
+
+| ID | Severity | Location | Finding | Status |
+| --- | --- | --- | --- | --- |
+| SB-1 | P3 | `README.md` | The README presented cadence as open to change after testing, which conflicted with the established 180 RPM target. | Fixed (documentation) |
+| SB-2 | P3 | official docs | The `WeaponSetFireMode` example has a typo (`WeaponSetFiringMode`); the mod uses the documented name. | Documented |
+| SB-3 | P2 | `mod/init.script` | The setters are applied once at mod load. Their effect on already-owned Barrett instances in existing saves, and on the current build, is unverified. | Open: issue #1 |
+
+`mod/` remains byte-identical to the Workshop payload. Release readiness: no code change is pending, so no release is needed unless issue #1 fails.
