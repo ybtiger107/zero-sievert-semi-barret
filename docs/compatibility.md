@@ -51,10 +51,9 @@ Direct mutation of a shared vanilla weapon is the sole collision surface. No run
 
 ## 2026-11-12 Windows validation
 
-Steam App 1782120 is installed at build `26535665`. The running game reached the main menu and displayed `1.4.13`. Its bundled Modding Documentation still labels itself Game `1.4.6` / Mod API `3`; the return value of `ModApiGetVersion()` was not sampled. Build `26249078` was compared through the previous audit findings. A direct comparison requires that build's `data.win`, Modding Documentation (including `exposed_values.txt`), and relevant vanilla data files.
+Build `26535665` ran on Windows. The runtime probe returned game `1.4.13` and Mod API `3`. Bundled docs still label themselves Game 1.4.6 / Mod API 3. Build 26249078 was compared through the prior audit findings; its binaries and reference data were unavailable.
 
-- Source inspected and staged at `276dc89`. The deployed Workshop copy's `init.script` matches this source, but its `meta.ini` differs in the raw comparison. The development payload was staged with hashes for all 3 files.
-- Windows vanilla data contains `barret_m82` with `bolt_action`, rate of fire `100`, and magazine reload, consistent with the prior audit. The current docs still list both setters and the exposed symbols. No Barrett reference appeared in the inspected NPC, NPC preset, AI profile, or roaming files.
-- The generic static checker passed. The game startup used the existing Workshop configuration. Issue [#1](https://github.com/ybtiger107/zero-sievert-semi-barret/issues/1) remains INCONCLUSIVE. An isolated save environment is required for standalone firing, existing and newly obtained Barrett coverage, transitions, and reload.
+- The exact `276dc89` payload passed standalone startup, fresh slot 2 Hub entry, save, and reload. An independent runtime probe read the Barrett registry as `semi_automatic` with interval `20` in slots 2 and 3. Slot 3 loaded with an existing equipped Barrett. Shot behavior, new acquisition, reload/ammo and raid transitions remain pending under issue #1.
+- The vanilla definition still uses `bolt_action`, rate of fire `100`, and magazine reload. The generic static checker passed.
 
 Readiness: READY FOR RUNTIME TESTING.
