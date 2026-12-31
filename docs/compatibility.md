@@ -53,7 +53,7 @@ Direct mutation of a shared vanilla weapon is the sole collision surface. No run
 
 Build `26535665` ran on Windows. The runtime probe returned game `1.4.13` and Mod API `3`. Bundled docs still label themselves Game 1.4.6 / Mod API 3. Build 26249078 was compared through the prior audit findings; its binaries and reference data were unavailable.
 
-- The exact `276dc89` payload passed standalone startup, fresh slot 2 Hub entry, save, and reload. An independent runtime probe read the Barrett registry as `semi_automatic` with interval `20` in slots 2 and 3. Slot 3 loaded with an existing equipped Barrett. Shot behavior, new acquisition, reload/ammo and raid transitions remain pending under issue #1.
+- The exact `46199a8` payload passed standalone startup, fresh slot 2 Hub entry, save, and reload. An independent runtime probe read the Barrett registry as `semi_automatic` with interval `20` in slots 2 and 3. Slot 3 loaded with an existing equipped Barrett. Shot behavior, new acquisition, reload/ammo and raid transitions remain pending under issue #1.
 - The vanilla definition still uses `bolt_action`, rate of fire `100`, and magazine reload. The generic static checker passed.
 
 Readiness: READY FOR RUNTIME TESTING.
