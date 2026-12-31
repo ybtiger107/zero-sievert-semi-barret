@@ -1,5 +1,9 @@
 # Semi-Barret
 
+[Player guide in all 14 game languages](docs/languages.md)
+
+The mod changes only two firing properties. The game supplies the rifle name, ammunition, magazine names and interface in the selected language. No custom translation overrides are needed.
+
 ## Concept
 
 Make the vanilla Barrett M82 behave as a semi-automatic anti-materiel rifle instead of forcing a slower firing mode.
