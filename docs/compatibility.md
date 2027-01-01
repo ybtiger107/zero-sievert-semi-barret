@@ -9,6 +9,12 @@ Static audit snapshot: 2026-10-06, re-audited 2026-10-28. No Windows runtime res
 - In build `26249078`, `weapon.json` is byte-identical to the previous baseline. Vanilla `barret_m82` is still `bolt_action`, `rate_of_fire` 100, and `reload_type` `magazine`. Mod API 3 still lists `semi_automatic` and documents both setters with unchanged signatures, and adds `WeaponGetFireMode`/`WeaponGetRateOfFire` for runtime checks.
 - No NPC, NPC-preset, AI-profile, or roaming data in build `26249078` references `barret_m82`. Whether NPCs can pick up and use a dropped Barrett under the new looting AI is unknown.
 
+## Version 1.1.0 (2027-01-01)
+
+Checked by a simulated run against the Mod API 5 documentation: default, each choice, saves with and without a choice, and another mod changing the same rate before or after. Not yet checked in the game. Co-op is not tested.
+
+The findings below are about v1.0.1.
+
 ## Verified Compatible (Static)
 
 - Repository `mod/` matches the captured installed Workshop payload.

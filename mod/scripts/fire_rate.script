@@ -1,0 +1,162 @@
+-- The bench in the shooting range where the player chooses the fire rate.
+--
+-- Made to stay out of the way of other mods: no keys, no dialogue, no weapon or
+-- player events, no items. Until the player chooses a rate, nothing here writes to
+-- the rifle, so load order decides as it always did.
+--
+-- The numbers are steps between shots, 60 steps a second: RPM = 3600 / interval.
+--
+-- Names set without let are mod variables. Callbacks can read and change them, and
+-- they last until the game closes, across saves.
+semibarret_gun = "barret_m82";
+semibarret_key = "semibarret_3471741174_interval";
+semibarret_intervals = [30, 20, 15, 12];
+semibarret_base = undefined;
+semibarret_applied = undefined;
+semibarret_bench = undefined;
+
+LanguageAddStrings("english","lang/english.csv");
+LanguageAddStrings("spanish_es","lang/spanish_es.csv");
+LanguageAddStrings("spanish_latam","lang/spanish_latam.csv");
+LanguageAddStrings("pt_br","lang/pt_br.csv");
+LanguageAddStrings("german","lang/german.csv");
+LanguageAddStrings("chinese_simplified","lang/chinese_simplified.csv");
+LanguageAddStrings("chinese_traditional","lang/chinese_traditional.csv");
+LanguageAddStrings("japanese","lang/japanese.csv");
+LanguageAddStrings("korean","lang/korean.csv");
+LanguageAddStrings("french","lang/french.csv");
+LanguageAddStrings("italian","lang/italian.csv");
+LanguageAddStrings("russian","lang/russian.csv");
+LanguageAddStrings("turkish","lang/turkish.csv");
+LanguageAddStrings("polish","lang/polish.csv");
+
+-- The bench has one frame for each of 2, 3, 4 and 5 rounds on its screen.
+SpriteLoad("semibarret3471741174_bench", "sprite/bench.png", 4, 0, 12, 31);
+let rounds = 2;
+while (rounds <= 5) {
+    SpriteLoad("semibarret3471741174_rounds_" + String(rounds), "sprite/rounds_" + String(rounds) + ".png", 1, 0, 0, 0);
+    rounds += 1;
+}
+
+SemiBarretText = func(interval) {
+    return String(Round(3600 / interval)) + " RPM";
+};
+
+-- Shots per second, as far as the pictures go.
+SemiBarretRounds = func(interval) {
+    return Clamp(Round(60 / interval), 2, 5);
+};
+
+SemiBarretShowOnBench = func() {
+    if (semibarret_bench != undefined) {
+        semibarret_bench.image_index = SemiBarretRounds(WeaponGetRateOfFire(semibarret_gun)) - 2;
+    }
+};
+
+-- The saved choice, or undefined when there is none.
+SemiBarretChoice = func() {
+    let saved = FileDataRead(semibarret_key);
+    let i = 0;
+    while (i < ArrayLength(semibarret_intervals)) {
+        if (saved == semibarret_intervals[i]) {
+            return saved;
+        }
+        i += 1;
+    }
+    return undefined;
+};
+
+-- Applies the choice of this save. What the rifle had before, from this mod or from
+-- another one, is kept and comes back when a save has no choice.
+SemiBarretApply = func() {
+    let choice = SemiBarretChoice();
+    let current = WeaponGetRateOfFire(semibarret_gun);
+    if (choice == undefined) {
+        if (semibarret_applied != undefined) {
+            if (current == semibarret_applied) {
+                WeaponSetRateOfFire(semibarret_gun, semibarret_base);
+            }
+            semibarret_applied = undefined;
+        }
+        return;
+    }
+    if (semibarret_applied == undefined or current != semibarret_applied) {
+        semibarret_base = current;
+    }
+    WeaponSetRateOfFire(semibarret_gun, choice);
+    semibarret_applied = choice;
+};
+
+SemiBarretOpen = func() {
+    let current = WeaponGetRateOfFire(semibarret_gun);
+    let base = current;
+    if (semibarret_applied != undefined and current == semibarret_applied) {
+        base = semibarret_base;
+    }
+    let default_text = SemiBarretText(base) + " (" + Translate("semibarret3471741174.default") + ")";
+    let default_tile = {
+        id : "default",
+        name : default_text,
+        sprite : "semibarret3471741174_rounds_" + String(SemiBarretRounds(base))
+    };
+
+    let tiles = [];
+    let has_default = false;
+    let i = 0;
+    while (i < ArrayLength(semibarret_intervals)) {
+        let interval = semibarret_intervals[i];
+        if (interval == base) {
+            ArrayPush(tiles, default_tile);
+            has_default = true;
+        } else {
+            ArrayPush(tiles, {
+                id : String(interval),
+                name : SemiBarretText(interval),
+                sprite : "semibarret3471741174_rounds_" + String(SemiBarretRounds(interval))
+            });
+        }
+        i += 1;
+    }
+    -- Another mod gave the rifle a rate of its own.
+    if (has_default == false) {
+        ArrayPush(tiles, default_tile);
+    }
+
+    PickerOpen({
+        title : ItemGetName(semibarret_gun) + ": " + SemiBarretText(current),
+        tiles : tiles,
+        on_pick : func(tile_id, tab_id, coat_id) {
+            FileDataDelete(semibarret_key);
+            let i = 0;
+            while (i < ArrayLength(semibarret_intervals)) {
+                if (tile_id == String(semibarret_intervals[i])) {
+                    FileDataWrite(semibarret_key, semibarret_intervals[i]);
+                }
+                i += 1;
+            }
+            SemiBarretApply();
+            SemiBarretShowOnBench();
+        }
+    });
+};
+
+ObjectCreate("semibarret3471741174_bench");
+ObjectSetScript("semibarret3471741174_bench", "create_event", func(_inst) {
+    _inst.sprite_index = SpriteGet("semibarret3471741174_bench");
+    _inst.image_speed = 0;
+    _inst.depth = -704;
+    semibarret_bench = _inst;
+    SemiBarretShowOnBench();
+});
+
+-- Fires on a new game, on loading a save and on coming back from a raid. Everything
+-- added here belongs to the room and goes away with it. The bench stands in the
+-- shooting range, right of the two machines of the game.
+EventAssignFunction("enter_hub", func() {
+    SemiBarretApply();
+    ObjectSpawn("semibarret3471741174_bench", 1408, 704);
+    SolidAdd(1396, 692, 1420, 704);
+    InteractableAdd("semibarret3471741174_bench", 1408, 712, 22, ItemGetName(semibarret_gun) + ": " + Translate("semibarret3471741174.fire_rate"), func(_id, _player) {
+        SemiBarretOpen();
+    });
+});

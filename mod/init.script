@@ -1,2 +1,8 @@
-WeaponSetFireMode("barret_m82","semi_automatic")
-WeaponSetRateOfFire("barret_m82",20)
+WeaponSetFireMode("barret_m82","semi_automatic");
+WeaponSetRateOfFire("barret_m82",20);
+
+-- Choosing another fire rate needs Mod API 5 (game 1.5). Without it the rifle
+-- simply keeps the 180 RPM above.
+if (ModApiGetVersion() >= 5) {
+    ScriptExecute("scripts/fire_rate.script");
+}
