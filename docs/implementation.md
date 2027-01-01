@@ -69,5 +69,4 @@ None identified.
 
 - The numeric rate value is unexplained in source. Vanilla `weapon.json` supports reading it as steps between shots: Barrett `100`, most automatic rifles `5`–`6`. At 60 steps per second, `20` gives about 180 RPM, matching the pinned Steam discussion.
 - The official `WeaponSetFireMode` example calls `WeaponSetFiringMode`; the documented syntax and this mod use `WeaponSetFireMode`.
-- `tools/static_check.py` of the GPU Mining repository reports the mod variables, because its rule dates from Mod API 3.
 - There is no compatibility guard if the vanilla weapon ID or setter behavior changes.
