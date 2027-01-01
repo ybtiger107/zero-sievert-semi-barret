@@ -11,7 +11,7 @@ Static audit snapshot: 2026-10-06, re-audited 2026-10-28. No Windows runtime res
 
 ## Version 1.1.0 (2027-01-01)
 
-Checked by a simulated run against the Mod API 5 documentation: default, each choice, saves with and without a choice, and another mod changing the same rate before or after. Not yet checked in the game. Co-op is not tested.
+Checked by a simulated run against the Mod API 5 documentation: default, each choice, saves with and without a choice, and another mod changing the same rate before or after. The maintainer then checked the bench, the menu and the rates in game 1.5.2. A recording shows one shot every 0.50, 0.34, 0.26 and 0.20 seconds at 120, 180, 240 and 300 RPM. Co-op is not tested.
 
 The findings below are about v1.0.1.
 

@@ -1,6 +1,6 @@
 # Current Implementation
 
-This describes version 1.1.0 in `mod/`. It was checked by a simulated run and not yet in the game. The published payload is v1.0.1, which has only the first two lines of `mod/init.script`.
+This describes version 1.1.0 in `mod/`. The maintainer checked it in game 1.5.2. Version 1.0.1 had only the first two lines of `mod/init.script`.
 
 ## Important Source Files
 
