@@ -46,11 +46,11 @@ The current design accepts higher ammunition expenditure as a natural cost of fa
 
 - The mod depends on the vanilla `barret_m82` ID and weapon setter semantics.
 - No configuration UI is provided.
-- The exact current-game cadence and animation interaction have not been verified on Windows.
+- Co-op is not tested.
 
 ## Compatibility
 
-The published source matches the locally captured Workshop payload byte-for-byte. The target weapon still exists in the current static game data. Windows runtime testing is still required; see [docs/compatibility.md](docs/compatibility.md).
+The published source matches the locally captured Workshop payload byte-for-byte. The target weapon still exists in the current static game data. On game 1.5.2 the maintainer recorded 180 RPM with the mod (one shot every 0.33 seconds) and 36 RPM without it (1.68 seconds); see [docs/compatibility.md](docs/compatibility.md).
 
 ## Current Milestone
 
